@@ -15,31 +15,45 @@ Aplikasi desktop berbasis **Pemrograman Berorientasi Objek (Python 3 + Tkinter/t
 
 ## Prasyarat & Instalasi
 
-- Python 3.10+ (teruji di Python 3.14.7 & Tkinter 9.0)
-- MySQL Server 8.0+ (atau XAMPP/MariaDB)
+- Python 3.10+ (teruji di Python 3.14.7 & Tkinter 9.0; centang **"Add python.exe to PATH"** saat install di Windows)
+- MySQL Server 8.0+ (atau XAMPP/Laragon/MariaDB yang sedang aktif)
 - Driver Python MySQL:
   ```powershell
   pip install mysql-connector-python
   ```
 
-## Menyiapkan Database MySQL
+## Cara Menjalankan Aplikasi
 
-Pilih salah satu cara berikut:
-
-1. **Otomatis lewat GUI aplikasi (Disarankan):**
-   - Jalankan `python main.py`.
-   - Klik **Pengaturan MySQL**, masukkan `Host`, `Port`, `Username`, dan `Password` MySQL lokal Anda.
-   - Klik **Inisialisasi Schema SQL** untuk menjalankan `database/schema.sql` otomatis, lalu klik **Simpan & Hubungkan**.
-2. **Manual lewat MySQL Workbench:**
-   - Buka dan eksekusi file `database/schema.sql`.
-   - Salin `.env.example` menjadi `.env` lalu isi `DB_USER` dan `DB_PASSWORD` sesuai server MySQL lokal Anda.
-
-## Menjalankan Aplikasi
-
+### 1. Jalankan Program
+Dari Terminal VS Code atau PowerShell di folder ini:
 ```powershell
-cd "d:\Project 3 – PBO\FINALPROJECT-PBO-KelompokX"
 python main.py
 ```
+*(Atau buka `main.py` di VS Code lalu klik tombol **Run ▶** di pojok kanan atas.)*
+
+### 2. Hubungkan & Inisialisasi Database MySQL (Cukup Sekali di Awal)
+
+**Cara A — Otomatis lewat GUI Aplikasi (Disarankan):**
+1. Saat aplikasi terbuka dan muncul notifikasi koneksi MySQL belum siap, klik **Yes** (atau klik tombol **Pengaturan MySQL** di halaman Login).
+2. Isi konfigurasi server MySQL lokal Anda:
+   - **Host:** `localhost`
+   - **Port:** `3306`
+   - **Username:** `root`
+   - **Password:** *(isi password root MySQL lokal Anda; kosongkan jika pakai XAMPP tanpa password)*
+   - **Nama Database:** `db_event_seminar`
+3. Klik **Inisialisasi Schema SQL** → pilih **Yes** (otomatis menjalankan `database/schema.sql` beserta data contoh).
+4. Klik **Simpan & Hubungkan** (otomatis menyimpan file lokal `.env` agar sesi berikutnya langsung terhubung).
+
+**Cara B — Manual lewat MySQL Workbench:**
+1. Buka dan eksekusi file `database/schema.sql` di MySQL Workbench.
+2. Salin `.env.example` menjadi `.env`, lalu isi `DB_USER` dan `DB_PASSWORD` sesuai server MySQL lokal Anda.
+
+## Cara Menjalankan di Laptop Lain
+
+1. Install **Python 3.10+** *(centang "Add python.exe to PATH")* dan pastikan **MySQL / XAMPP** sudah berjalan.
+2. Clone repositori atau ekstrak ZIP, lalu masuk ke folder `FINALPROJECT-PBO-KelompokX`.
+3. Install driver MySQL: `pip install mysql-connector-python` *(atau `py -m pip install mysql-connector-python`)*.
+4. Jalankan `python main.py` *(atau `py main.py`)* → atur kredensial MySQL laptop tersebut lewat dialog **Pengaturan MySQL** → klik **Inisialisasi Schema SQL** → **Simpan & Hubungkan**.
 
 ## Akun Demo Siap Pakai
 
@@ -49,14 +63,18 @@ python main.py
 | **Panitia** | `panitia` | `panitia123` | Dashboard, lihat Event/Narasumber, CRUD Peserta, Registrasi/Bayar, Kehadiran, Backup/Restore preview |
 | **Peserta** | `peserta1` | `peserta123` | Dashboard pribadi, Katalog Event + daftar mandiri, Pembayaran simulasi, Riwayat Kehadiran, Profil |
 
-*(Tersedia juga akun `peserta2` dan `peserta3` dengan password `peserta123`.)*
+*(Tersedia juga akun `peserta2` dan `peserta3` dengan password `peserta123`, serta tombol **Daftar Akun Peserta** untuk registrasi akun baru.)*
+
+## UML Class Diagram & Skema Database (Siap Unduh)
+
+- **UML Class Diagram:** [PNG (3680×2510)](docs/diagrams/uml_class_diagram.png) | [SVG Vektor](docs/diagrams/uml_class_diagram.svg)
+- **Skema Database / ERD (`db_event_seminar`):** [PNG (3600×2220)](docs/diagrams/skema_database_erd.png) | [SVG Vektor](docs/diagrams/skema_database_erd.svg)
+- **Versi Mermaid & Narasi Alur Proses (Siap Laporan):** [docs/class_diagram.md](docs/class_diagram.md)
 
 ## Menjalankan Pengujian Otomatis
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
-
-## Referensi UML & Laporan
-
-Lihat [docs/class_diagram.md](docs/class_diagram.md) untuk UML Class Diagram (Mermaid), pemetaan 11 class wajib & konsep OOP, serta narasi alur proses utama program siap laporan.
+- `tests/test_models_oop.py` berjalan langsung tanpa perlu koneksi MySQL.
+- `tests/test_service_db.py` otomatis berjalan ke database test terpisah (`db_event_seminar_test`) setelah file `.env` tersimpan.

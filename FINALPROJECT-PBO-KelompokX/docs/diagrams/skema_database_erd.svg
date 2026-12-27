@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1110" viewBox="0 0 1800 1110">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="fk-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1110" fill="#F8FAFC"/><rect x="0" y="0" width="1800" height="74" fill="#0F172A"/><text x="36" y="34" font-size="22" font-weight="700" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif">SKEMA DATABASE &amp; ERD — db_event_seminar (MySQL 8.0)</text><text x="36" y="57" font-size="13" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif">Project 3: Sistem Manajemen Event &amp; Registrasi Peserta Seminar/Workshop  •  6 Tabel Relasional PK/FK, Many-to-Many &amp; Constraint Integritas</text>
+  <line x1="1265" y1="265" x2="1155" y2="265" stroke="#4F46E5" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="1250" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="1172" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="1178.8" y="278.0" width="62.4" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1210" y="290" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4F46E5" font-family="Segoe UI, Arial, sans-serif">SET NULL</text><line x1="275" y1="316" x2="275" y2="625" stroke="#0284C7" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="260" y="332" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="254" y="615" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="196.6" y="458.0" width="156.9" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="275" y="470" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0284C7" font-family="Segoe UI, Arial, sans-serif">id_narasumber (CASCADE)</text><path d="M720,457 V542 H435 V625" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="705" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="415" y="615" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="512.3" y="530.0" width="125.4" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="575" y="542" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif">id_event (CASCADE)</text><line x1="885" y1="457" x2="885" y2="610" stroke="#0369A1" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="870" y="473" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="864" y="600" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="819.1" y="530.0" width="131.7" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="885" y="542" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369A1" font-family="Segoe UI, Arial, sans-serif">id_event (RESTRICT)</text><path d="M1355,412 V542 H1050 V610" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="1340" y="428" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="1030" y="600" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="1132.8" y="530.0" width="144.3" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1205" y="542" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4F46E5" font-family="Segoe UI, Arial, sans-serif">id_peserta (RESTRICT)</text><line x1="1540" y1="412" x2="1540" y2="625" stroke="#0D9488" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="1525" y="428" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="1518" y="615" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..*</text><rect x="1461.5" y="493.0" width="156.9" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1540" y="505" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0D9488" font-family="Segoe UI, Arial, sans-serif">dicatat_oleh (SET NULL)</text><line x1="1155" y1="745" x2="1265" y2="745" stroke="#0D9488" stroke-width="2" marker-end="url(#fk-arrow)"/><text x="1170" y="735" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">1</text><text x="1246" y="735" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">0..1</text><rect x="1182.0" y="758.0" width="56.1" height="17" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1210" y="770" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0D9488" font-family="Segoe UI, Arial, sans-serif">CASCADE</text>
+  <g filter="url(#shadow)"><rect x="40" y="120" width="475" height="196" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/></g>
+<path d="M47,120 H508 Q515,120 515,127 V158 H40 V127 Q40,120 47,120 Z" fill="#0284C7"/>
+<text x="54" y="144" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">narasumber</text>
+<text x="503" y="143" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="50" y="166" width="28" height="17" rx="4" fill="#FEF3C7"/>
+<text x="64.0" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+<text x="102" y="178.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_narasumber</text>
+<text x="503" y="178.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT AUTO_INCREMENT</text>
+<rect x="41" y="187" width="473" height="25" fill="#F8FAFC"/>
+<text x="102" y="203.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">nama</text>
+<text x="503" y="203.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(120) NOT NULL</text>
+<text x="102" y="228.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">bidang_keahlian</text>
+<text x="503" y="228.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(150) NOT NULL</text>
+<rect x="41" y="237" width="473" height="25" fill="#F8FAFC"/>
+<text x="102" y="253.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">instansi</text>
+<text x="503" y="253.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(150) DEFAULT &#x27;&#x27;</text>
+<rect x="50" y="266" width="28" height="17" rx="4" fill="#F3E8FF"/>
+<text x="64.0" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7E22CE" font-family="Segoe UI, Arial, sans-serif">UK</text>
+<text x="102" y="278.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">email</text>
+<text x="503" y="278.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(120) UNIQUE</text>
+<rect x="41" y="287" width="473" height="25" fill="#F8FAFC"/>
+<text x="102" y="303.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">telepon</text>
+<text x="503" y="303.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(30) NOT NULL</text>
+  <g filter="url(#shadow)"><rect x="615" y="110" width="540" height="347" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/></g>
+<path d="M622,110 H1148 Q1155,110 1155,117 V148 H615 V117 Q615,110 622,110 Z" fill="#1D4ED8"/>
+<text x="629" y="134" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">events</text>
+<text x="1143" y="133" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="625" y="156" width="28" height="17" rx="4" fill="#FEF3C7"/>
+<text x="639.0" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+<text x="677" y="168.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_event</text>
+<text x="1143" y="168.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT AUTO_INCREMENT</text>
+<rect x="616" y="177" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="193.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">judul</text>
+<text x="1143" y="193.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(180) NOT NULL</text>
+<text x="677" y="218.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">kategori</text>
+<text x="1143" y="218.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Seminar&#x27;,&#x27;Workshop&#x27;,&#x27;Pelatihan&#x27;)</text>
+<rect x="616" y="227" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="243.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">tanggal_mulai</text>
+<text x="1143" y="243.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DATETIME NOT NULL</text>
+<text x="677" y="268.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">tanggal_selesai</text>
+<text x="1143" y="268.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DATETIME NOT NULL</text>
+<rect x="616" y="277" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="293.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">lokasi</text>
+<text x="1143" y="293.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(180) NOT NULL</text>
+<text x="677" y="318.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">kuota</text>
+<text x="1143" y="318.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT NOT NULL  [CHECK &gt; 0]</text>
+<rect x="616" y="327" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="343.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">biaya</text>
+<text x="1143" y="343.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DECIMAL(12,2) [CHECK &gt;= 0]</text>
+<text x="677" y="368.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">status</text>
+<text x="1143" y="368.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Terjadwal&#x27;,&#x27;Berlangsung&#x27;,...)</text>
+<rect x="616" y="377" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="393.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">deskripsi</text>
+<text x="1143" y="393.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">TEXT</text>
+<rect x="625" y="406" width="28" height="17" rx="4" fill="#DBEAFE"/>
+<text x="639.0" y="418" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif">FK</text>
+<text x="677" y="418.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">created_by</text>
+<text x="1143" y="418.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT NULL -&gt; users.id_user</text>
+<line x1="615" y1="431" x2="1155" y2="431" stroke="#CBD5E1" stroke-width="1"/>
+<text x="627" y="448" font-size="10.5" font-weight="600" fill="#475569" font-family="Segoe UI, Arial, sans-serif">CHECK: tanggal_selesai &gt;= tanggal_mulai  |  kuota &gt; 0  |  biaya &gt;= 0</text>
+  <g filter="url(#shadow)"><rect x="1265" y="115" width="495" height="297" rx="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/></g>
+<path d="M1272,115 H1753 Q1760,115 1760,122 V153 H1265 V122 Q1265,115 1272,115 Z" fill="#4F46E5"/>
+<text x="1279" y="139" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">users</text>
+<text x="1748" y="138" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="1275" y="161" width="28" height="17" rx="4" fill="#FEF3C7"/>
+<text x="1289.0" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+<text x="1327" y="173.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_user</text>
+<text x="1748" y="173.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT AUTO_INCREMENT</text>
+<rect x="1266" y="182" width="493" height="25" fill="#F8FAFC"/>
+<rect x="1275" y="186" width="28" height="17" rx="4" fill="#F3E8FF"/>
+<text x="1289.0" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7E22CE" font-family="Segoe UI, Arial, sans-serif">UK</text>
+<text x="1327" y="198.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">username</text>
+<text x="1748" y="198.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(50) UNIQUE</text>
+<text x="1327" y="223.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">password_hash</text>
+<text x="1748" y="223.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(255) PBKDF2</text>
+<rect x="1266" y="232" width="493" height="25" fill="#F8FAFC"/>
+<text x="1327" y="248.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">nama</text>
+<text x="1748" y="248.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(120) NOT NULL</text>
+<rect x="1275" y="261" width="28" height="17" rx="4" fill="#F3E8FF"/>
+<text x="1289.0" y="273" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7E22CE" font-family="Segoe UI, Arial, sans-serif">UK</text>
+<text x="1327" y="273.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">email</text>
+<text x="1748" y="273.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(120) UNIQUE</text>
+<rect x="1266" y="282" width="493" height="25" fill="#F8FAFC"/>
+<text x="1327" y="298.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">telepon</text>
+<text x="1748" y="298.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(30) NOT NULL</text>
+<text x="1327" y="323.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">role</text>
+<text x="1748" y="323.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Admin&#x27;,&#x27;Panitia&#x27;,&#x27;Peserta&#x27;)</text>
+<rect x="1266" y="332" width="493" height="25" fill="#F8FAFC"/>
+<text x="1327" y="348.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">jabatan_atau_instansi</text>
+<text x="1748" y="348.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(120)</text>
+<text x="1327" y="373.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">created_at</text>
+<text x="1748" y="373.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">TIMESTAMP</text>
+<line x1="1265" y1="386" x2="1760" y2="386" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1277" y="403" font-size="10.5" font-weight="600" fill="#475569" font-family="Segoe UI, Arial, sans-serif">Single Table Inheritance: Admin, Panitia, dan Peserta</text>
+  <g filter="url(#shadow)"><rect x="40" y="625" width="475" height="147" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/></g>
+<path d="M47,625 H508 Q515,625 515,632 V663 H40 V632 Q40,625 47,625 Z" fill="#0F766E"/>
+<text x="54" y="649" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">event_narasumber</text>
+<text x="503" y="648" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="50" y="671" width="44" height="17" rx="4" fill="#FFEDD5"/>
+<text x="72.0" y="683" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C2410C" font-family="Segoe UI, Arial, sans-serif">PK,FK</text>
+<text x="102" y="683.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_event</text>
+<text x="503" y="683.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT -&gt; events.id_event</text>
+<rect x="41" y="692" width="473" height="25" fill="#F8FAFC"/>
+<rect x="50" y="696" width="44" height="17" rx="4" fill="#FFEDD5"/>
+<text x="72.0" y="708" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C2410C" font-family="Segoe UI, Arial, sans-serif">PK,FK</text>
+<text x="102" y="708.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_narasumber</text>
+<text x="503" y="708.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT -&gt; narasumber.id_narasumber</text>
+<text x="102" y="733.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">peran_sesi</text>
+<text x="503" y="733.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(80) DEFAULT &#x27;Pembicara&#x27;</text>
+<line x1="40" y1="746" x2="515" y2="746" stroke="#CBD5E1" stroke-width="1"/>
+<text x="52" y="763" font-size="10.5" font-weight="600" fill="#475569" font-family="Segoe UI, Arial, sans-serif">Tabel Pivot Many-to-Many  •  Composite PK (id_event, id_narasumber)</text>
+  <g filter="url(#shadow)"><rect x="615" y="610" width="540" height="322" rx="7" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.8"/></g>
+<path d="M622,610 H1148 Q1155,610 1155,617 V648 H615 V617 Q615,610 622,610 Z" fill="#0369A1"/>
+<text x="629" y="634" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">registrasi</text>
+<text x="1143" y="633" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="625" y="656" width="28" height="17" rx="4" fill="#FEF3C7"/>
+<text x="639.0" y="668" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+<text x="677" y="668.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_registrasi</text>
+<text x="1143" y="668.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT AUTO_INCREMENT</text>
+<rect x="616" y="677" width="538" height="25" fill="#F8FAFC"/>
+<rect x="625" y="681" width="28" height="17" rx="4" fill="#F3E8FF"/>
+<text x="639.0" y="693" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7E22CE" font-family="Segoe UI, Arial, sans-serif">UK</text>
+<text x="677" y="693.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">kode_registrasi</text>
+<text x="1143" y="693.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(30) UNIQUE</text>
+<rect x="625" y="706" width="44" height="17" rx="4" fill="#E0E7FF"/>
+<text x="647.0" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3" font-family="Segoe UI, Arial, sans-serif">FK,UK</text>
+<text x="677" y="718.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">id_event</text>
+<text x="1143" y="718.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT -&gt; events.id_event</text>
+<rect x="616" y="727" width="538" height="25" fill="#F8FAFC"/>
+<rect x="625" y="731" width="44" height="17" rx="4" fill="#E0E7FF"/>
+<text x="647.0" y="743" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3" font-family="Segoe UI, Arial, sans-serif">FK,UK</text>
+<text x="677" y="743.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">id_peserta</text>
+<text x="1143" y="743.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT -&gt; users.id_user</text>
+<text x="677" y="768.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">tanggal_daftar</text>
+<text x="1143" y="768.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DATETIME NOT NULL</text>
+<rect x="616" y="777" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="793.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">status_registrasi</text>
+<text x="1143" y="793.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Terdaftar&#x27;,&#x27;Dibatalkan&#x27;)</text>
+<text x="677" y="818.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">status_pembayaran</text>
+<text x="1143" y="818.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Free&#x27;,&#x27;Unpaid&#x27;,&#x27;Paid&#x27;)</text>
+<rect x="616" y="827" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="843.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">nominal_bayar</text>
+<text x="1143" y="843.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DECIMAL(12,2) [CHECK &gt;= 0]</text>
+<text x="677" y="868.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">metode_pembayaran</text>
+<text x="1143" y="868.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(50) NULL</text>
+<rect x="616" y="877" width="538" height="25" fill="#F8FAFC"/>
+<text x="677" y="893.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">tanggal_bayar</text>
+<text x="1143" y="893.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DATETIME NULL</text>
+<line x1="615" y1="906" x2="1155" y2="906" stroke="#CBD5E1" stroke-width="1"/>
+<text x="627" y="923" font-size="10.5" font-weight="600" fill="#475569" font-family="Segoe UI, Arial, sans-serif">UNIQUE uq_event_peserta (id_event, id_peserta) — Anti Peserta Ganda</text>
+  <g filter="url(#shadow)"><rect x="1265" y="625" width="495" height="222" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/></g>
+<path d="M1272,625 H1753 Q1760,625 1760,632 V663 H1265 V632 Q1265,625 1272,625 Z" fill="#0D9488"/>
+<text x="1279" y="649" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="Consolas, Segoe UI, monospace">kehadiran</text>
+<text x="1748" y="648" text-anchor="end" font-size="10.5" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif">InnoDB</text>
+<rect x="1275" y="671" width="28" height="17" rx="4" fill="#FEF3C7"/>
+<text x="1289.0" y="683" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+<text x="1327" y="683.5" font-size="12" font-weight="700" fill="#0F172A" font-family="Consolas, monospace">id_kehadiran</text>
+<text x="1748" y="683.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT AUTO_INCREMENT</text>
+<rect x="1266" y="692" width="493" height="25" fill="#F8FAFC"/>
+<rect x="1275" y="696" width="44" height="17" rx="4" fill="#E0E7FF"/>
+<text x="1297.0" y="708" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3" font-family="Segoe UI, Arial, sans-serif">FK,UK</text>
+<text x="1327" y="708.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">id_registrasi</text>
+<text x="1748" y="708.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT UNIQUE -&gt; registrasi.id_registrasi</text>
+<text x="1327" y="733.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">status_kehadiran</text>
+<text x="1748" y="733.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">ENUM(&#x27;Belum Dicatat&#x27;,&#x27;Hadir&#x27;,&#x27;Tidak Hadir&#x27;)</text>
+<rect x="1266" y="742" width="493" height="25" fill="#F8FAFC"/>
+<text x="1327" y="758.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">waktu_checkin</text>
+<text x="1748" y="758.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">DATETIME NULL</text>
+<text x="1327" y="783.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">catatan</text>
+<text x="1748" y="783.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">VARCHAR(255)</text>
+<rect x="1266" y="792" width="493" height="25" fill="#F8FAFC"/>
+<rect x="1275" y="796" width="28" height="17" rx="4" fill="#DBEAFE"/>
+<text x="1289.0" y="808" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif">FK</text>
+<text x="1327" y="808.5" font-size="12" font-weight="600" fill="#0F172A" font-family="Consolas, monospace">dicatat_oleh</text>
+<text x="1748" y="808.5" text-anchor="end" font-size="11" fill="#475569" font-family="Consolas, monospace">INT NULL -&gt; users.id_user</text>
+<line x1="1265" y1="821" x2="1760" y2="821" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1277" y="838" font-size="10.5" font-weight="600" fill="#475569" font-family="Segoe UI, Arial, sans-serif">Relasi 1-ke-0..1 dengan registrasi  •  ON DELETE CASCADE</text>
+  
+    <rect x="40" y="1034" width="1720" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60" y="1063" font-size="12" font-weight="700" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif">KETERANGAN:</text>
+    <rect x="165" y="1049" width="32" height="19" rx="4" fill="#FEF3C7"/><text x="181" y="1063" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309" font-family="Segoe UI, Arial, sans-serif">PK</text>
+    <text x="206" y="1063" font-size="11.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif">Primary Key</text>
+    <rect x="298" y="1049" width="32" height="19" rx="4" fill="#DBEAFE"/><text x="314" y="1063" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif">FK</text>
+    <text x="339" y="1063" font-size="11.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif">Foreign Key</text>
+    <rect x="430" y="1049" width="32" height="19" rx="4" fill="#F3E8FF"/><text x="446" y="1063" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7E22CE" font-family="Segoe UI, Arial, sans-serif">UK</text>
+    <text x="471" y="1063" font-size="11.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif">Unique Key</text>
+    <text x="575" y="1063" font-size="11.5" fill="#475569" font-family="Segoe UI, Arial, sans-serif">• RESTRICT mencegah hapus Event/Peserta yang masih punya registrasi aktif   • CASCADE otomatis membersihkan tabel pivot &amp; kehadiran</text>
+    
+</svg>
