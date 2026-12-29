@@ -165,3 +165,9 @@ class Kehadiran:
             status_pembayaran=row.get("status_pembayaran") or "",
             status_registrasi=row.get("status_registrasi") or "Terdaftar",
         )
+
+    def __repr__(self) -> str:
+        return (
+            f"Kehadiran(id={self._id_kehadiran}, reg_id={self._id_registrasi}, "
+            f"status={self._status_kehadiran!r})"
+        )

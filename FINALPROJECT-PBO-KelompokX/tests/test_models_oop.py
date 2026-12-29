@@ -11,15 +11,24 @@ from pathlib import Path
 import pickle
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from database.connection import _format_mysql_error
 from models.event import Event
 from models.exceptions import (
+    AuthenticationError,
+    AuthorizationError,
     BackupPersistenceError,
+    DatabaseConnectionError,
+    DuplicateRegistrationError,
+    EventAppError,
+    EventNotFoundError,
+    IntegrityConstraintError,
     InvalidDateError,
     QuotaFullError,
     UnpaidAttendanceError,
@@ -213,6 +222,85 @@ class TestPersistenceObjectPickle(unittest.TestCase):
                 pickle.dump({"schema_tag": "lain", "collections": {}}, fh)
             with self.assertRaises(BackupPersistenceError):
                 po.restore(wrong_schema)
+
+
+class TestEvaluasiOOPDan11Exception(unittest.TestCase):
+    """Uji tambahan hasil evaluasi OOP: 11 custom exception, Narasumber, status, assertion, & __repr__."""
+
+    def test_all_11_custom_exceptions_hierarchy_and_mysql_error_formatter(self) -> None:
+        all_concrete = [
+            ValidationError,
+            InvalidDateError,
+            EventNotFoundError,
+            DuplicateRegistrationError,
+            QuotaFullError,
+            UnpaidAttendanceError,
+            IntegrityConstraintError,
+            AuthenticationError,
+            AuthorizationError,
+            DatabaseConnectionError,
+            BackupPersistenceError,
+        ]
+        self.assertEqual(len(all_concrete), 11)
+        for exc_cls in all_concrete:
+            self.assertTrue(issubclass(exc_cls, EventAppError))
+        self.assertTrue(issubclass(InvalidDateError, ValidationError))
+
+        self.assertIn("username atau password salah", _format_mysql_error(SimpleNamespace(errno=1045, msg="denied")).lower())
+        self.assertIn("database belum ditemukan", _format_mysql_error(SimpleNamespace(errno=1049, msg="unknown db")).lower())
+        self.assertIn("tidak dapat terhubung", _format_mysql_error(SimpleNamespace(errno=2003, msg="refused")).lower())
+
+    def test_narasumber_encapsulation_and_deduplication(self) -> None:
+        ns = Narasumber(1, "Dr. Rina", "AI", "rina@unimus.ac.id", "081234", "UNIMUS")
+        ns.kaitkan_event(10, "Seminar AI")
+        ns.kaitkan_event(10, "Seminar AI")  # Anti duplikat
+        self.assertEqual(ns.event_ids, [10])
+        self.assertEqual(ns.daftar_judul_event, ["Seminar AI"])
+
+        ns.perbarui_profil("Dr. Rina Kusuma", "Machine Learning", "rina.k@unimus.ac.id", "081999", "FIKOMDIGI")
+        self.assertEqual(ns.nama, "Dr. Rina Kusuma")
+        with self.assertRaises(ValidationError):
+            ns.perbarui_profil("Dr. Rina", "ML", "bukan-email", "0812")
+
+    def test_event_status_and_registration_cancel_rules(self) -> None:
+        ev = Event(1, "Workshop", "Workshop", "2027-04-01 09:00", "2027-04-01 12:00", "Lab", 5, 0.0)
+        ev.ubah_status("Selesai")
+        with self.assertRaises(ValidationError):
+            ev.validasi_pendaftaran()
+        with self.assertRaises(ValidationError):
+            ev.ubah_status("StatusTidakValid")
+
+        ev.ubah_status("Terjadwal")
+        ps = Peserta(5, "citra", "Citra", "citra@ex.com", "0815")
+        reg = Registrasi.buat_baru(ev, ps, "REG-C-01")
+        reg.batalkan()
+        self.assertFalse(reg.is_aktif())
+        with self.assertRaises(ValidationError):
+            reg.batalkan()
+
+    def test_assertion_invariants_trigger_on_corrupted_internal_state(self) -> None:
+        ev = Event(1, "Seminar", "Seminar", "2027-04-02 09:00", "2027-04-02 11:00", "Aula", 2, 0.0)
+        ev._jumlah_pendaftar = 5  # Simulasi kerusakan invariant internal
+        with self.assertRaises(AssertionError):
+            ev._cek_invariant_kuota()
+
+        reg = Registrasi(1, "REG-INV-01", 1, 3, status_pembayaran="Free", nominal_bayar=0.0)
+        reg._nominal_bayar = 50000.0  # Free tidak boleh punya nominal > 0
+        with self.assertRaises(AssertionError):
+            reg._cek_invariant_pembayaran()
+
+    def test_domain_models_repr_output(self) -> None:
+        admin = Admin(1, "adm", "Ahmad", "adm@ex.com", "0811")
+        ns = Narasumber(2, "Dr. Hendra", "OOP", "h@ex.com", "0812")
+        ev = Event(3, "Seminar OOP", "Seminar", "2027-05-01 09:00", "2027-05-01 12:00", "Aula", 20)
+        reg = Registrasi(4, "REG-01", 3, 5)
+        kh = Kehadiran(6, 4)
+
+        self.assertIn("Admin(", repr(admin))
+        self.assertIn("Narasumber(", repr(ns))
+        self.assertIn("Event(", repr(ev))
+        self.assertIn("Registrasi(", repr(reg))
+        self.assertIn("Kehadiran(", repr(kh))
 
 
 if __name__ == "__main__":

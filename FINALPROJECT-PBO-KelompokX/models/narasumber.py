@@ -128,3 +128,6 @@ class Narasumber:
             event_ids=row.get("event_ids") or [],
             daftar_judul_event=row.get("daftar_judul_event") or [],
         )
+
+    def __repr__(self) -> str:
+        return f"Narasumber(id={self._id_narasumber}, nama={self._nama!r}, bidang={self._bidang_keahlian!r})"

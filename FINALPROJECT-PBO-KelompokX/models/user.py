@@ -210,6 +210,12 @@ class User(ABC):
             return Peserta(**common, instansi=detail or "Umum")
         raise ValidationError(f"Role pengguna tidak dikenal: {role}")
 
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}(id={self._id_user}, "
+            f"username={self._username!r}, role={self._role!r})"
+        )
+
 
 class Admin(User):
     """Turunan User yang mengelola konfigurasi, pengguna, dan seluruh data event."""

@@ -278,3 +278,9 @@ class Event:
             daftar_narasumber=daftar_narasumber or [],
             created_by=row.get("created_by"),
         )
+
+    def __repr__(self) -> str:
+        return (
+            f"Event(id={self._id_event}, judul={self._judul!r}, "
+            f"terdaftar={self._jumlah_pendaftar}/{self._kuota})"
+        )

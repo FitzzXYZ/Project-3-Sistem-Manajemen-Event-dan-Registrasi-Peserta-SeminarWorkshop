@@ -240,3 +240,9 @@ class Registrasi:
             email_peserta=row.get("email_peserta") or "",
             tanggal_event=row.get("tanggal_event"),
         )
+
+    def __repr__(self) -> str:
+        return (
+            f"Registrasi(kode={self._kode_registrasi!r}, "
+            f"status={self._status_registrasi!r}, bayar={self._status_pembayaran!r})"
+        )
